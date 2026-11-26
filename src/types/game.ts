@@ -38,7 +38,7 @@ export interface GameState {
     /** Igaz, ha a játékos elérte a pályamérethez tartozó célértéket. */
     hasWon: boolean;
     /** Igaz, ha a játékos győzelem után a folytatást választotta */
-    keepPlaying: boolean;
+    keepPlaying?: boolean;
     /** Igaz, ha nincs több érvényes lépés a táblán. */
     isGameOver: boolean;
 }

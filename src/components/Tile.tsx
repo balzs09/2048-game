@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { TileData } from "../types/game";
-
+import './Tile.css'
 
 interface TileProps {
     tile: TileData;
@@ -15,7 +15,7 @@ export function Tile({ tile }: TileProps) {
         '--col': tile.col,
     } as CSSProperties;
 
-    const valueClass = tile.value <= 16384 ? `tile-${tile.value}` 'tile-super';
+    const valueClass = tile.value <= 16384 ? `tile-${tile.value}` : 'tile-super';
     const animationClass = tile.isNew
       ? 'tile-new'
       : tile.isMerged
@@ -24,7 +24,7 @@ export function Tile({ tile }: TileProps) {
 
     return (
         <div className='tile' style ={positionStyle}>
-            <div className={`tile-inner ${valueClaas} ${animationClass}`.trim()}>
+            <div className={`tile-inner ${valueClass} ${animationClass}`.trim()}>
                 {tile.value}
             </div>
         </div>
