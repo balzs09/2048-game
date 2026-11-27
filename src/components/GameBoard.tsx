@@ -17,12 +17,15 @@ export function GameBoard({ tiles, size }: GameBoardProps) {
     "--size": size,
   } as CSSProperties;
 
+  const sortedTiles = [...tiles].sort((a, b) =>
+    a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
+  );
   return (
     <div className="game-board" data-size={size} style={boardStyle}>
       <div className="game-board-inner">
         <GridBackground size={size} />
         <div className="tile-layer">
-          {tiles.map((tile) => (
+          {sortedTiles.map((tile) => (
             <Tile key={tile.id} tile={tile} />
           ))}
         </div>

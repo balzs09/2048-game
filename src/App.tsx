@@ -1,25 +1,66 @@
-import { useState } from 'react';
-import type { BoardSize } from './types/game';
-import { createInitialTiles } from './utils/boardLogic';
-import { GameBoard } from './components/GameBoard';
+import { useState } from "react";
+import { WinModal } from "./components/WinModal";
+import { GameOverModal } from "./components/GameOverModal";
+import { NewGameModal } from "./components/NewGameModal";
 
 export function App() {
-  const [size, setSize] = useState<BoardSize>(4);
-  const [tiles, setTiles] = useState(() => createInitialTiles(4));
+  const [activeModal, setActiveModal] = useState<
+    "win" | "gameover" | "newgame" | null
+  >(null);
 
-  const handleSizeChange = (newSize: BoardSize) => {
-    setSize(newSize);
-    setTiles(createInitialTiles(newSize));
-  };
+  const closeModal = () => setActiveModal(null);
 
   return (
-    <main style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
-      <div style={{ display: 'flex', gap: '8px' }}>
-        <button onClick={() => handleSizeChange(4)}>4×4</button>
-        <button onClick={() => handleSizeChange(8)}>8×8</button>
-      </div>
-      <GameBoard tiles={tiles} size={size} />
-    </main>
+    <div
+      style={{
+        padding: "40px",
+        display: "flex",
+        gap: "12px",
+        justifyContent: "center",
+      }}
+    >
+      <button
+        className="btn btn-primary"
+        onClick={() => setActiveModal("win")}
+      >
+        WinModal teszt
+      </button>
+      <button
+        className="btn btn-primary"
+        onClick={() => setActiveModal("gameover")}
+      >
+        GameOverModal teszt
+      </button>
+      <button
+        className="btn btn-secondary"
+        onClick={() => setActiveModal("newgame")}
+      >
+        NewGameModal teszt
+      </button>
+
+      <WinModal
+        isOpen={activeModal === "win"}
+        size={4}
+        score={1280}
+        bestScore={1456}
+        onContinue={closeModal}
+        onNewGame={closeModal}
+      />
+
+      <GameOverModal
+        isOpen={activeModal === "gameover"}
+        score={840}
+        bestScore={2460}
+        onRetry={closeModal}
+        onMenu={closeModal}
+      />
+
+      <NewGameModal
+        isOpen={activeModal === "newgame"}
+        onConfirm={closeModal}
+        onCancel={closeModal}
+      />
+    </div>
   );
 }
 

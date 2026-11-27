@@ -9,10 +9,10 @@
     container-type: inline-size;
 
     transform: translate(
-        calc(var(--col) * (100% + var(--gap))),
-        calc(var(--row) * (100% + var(--gap)))
+        calc(var(--col) * (100% + var(--gap)) + 0.001%),
+        calc(var(--row) * (100% + var(--gap)) + 0.001%)
     );
-    transition: transform 140ms ease-in-out;
+    transition: transform 200ms ease-in-out;
     will-change: transform;
 }
 

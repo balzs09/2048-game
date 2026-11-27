@@ -1,4 +1,4 @@
-import {type BoardSize, type MoveDirection, type TileData, WINNING_SCORE} from '../types/game';
+import {type BoardSize, type MoveDirection, type TileData, type GameState, WINNING_SCORE} from '../types/game';
 
 /**
  * A lépés végrehajtása után visszaadott eredményobjektum
@@ -181,5 +181,20 @@ export function moveTiles(tiles: TileData[], size: BoardSize, direction: MoveDir
         moved,
         hasWon: hasReachedWinningScore(finalTiles, size),
         isGameOver: !canMove(finalTiles, size),
+    };
+}
+
+/**
+ * Létrehoz egy tiszta kezdő játékállást a megadott táblamérethez.
+ * @param size - A játéktábla mérete.
+ * @returns Az inicializált játékállás.
+ */
+export function createFreshGameState(size: BoardSize): GameState {
+    return {
+        size,
+        tiles: createInitialTiles(size),
+        score: 0,
+        isGameOver: false,
+        hasWon: false,
     };
 }
