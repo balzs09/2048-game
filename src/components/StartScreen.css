@@ -1,0 +1,139 @@
+.start-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    color: #776e65;
+    text-align: center;
+}
+
+.start-header {
+    margin-bottom: 32px;
+}
+
+.start-title {
+    margin: 0 0 8px;
+    font-size: 4.25rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #776e65;
+}
+
+.start-subtitle {
+    margin: 0 auto;
+    max-width: 400px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #776e65;
+    opacity: 0.85;
+}
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 540px;
+}
+
+.mode-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f3ede2;
+    color: #776e65;
+    border: 2px solid #cdc1b4;
+    border-radius: 12px;
+    padding: 28px 20px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition:
+      transform 140ms ease,
+      border-color 140ms ease, 
+      box-shadow 140ms ease;
+}
+
+.mode-card:hover,
+.mode-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: #8f7a66;
+    box-shadow: 0 10px 24px rgba(119,110,101,0.18);
+    outline: none;
+}
+
+.mode-card:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+.mode-badge {
+    position: absolute;
+    top: -11px;
+    background: #f59563;
+    color: #f9f6f2;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.mode-size {
+    background: #bbada0;
+    color: #f9f6f2;
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.mode-title {
+    margin: 0 0 4px;
+    font-size: 1.4em;
+    font-weight: 800;
+}
+
+.mode-target {
+    margin: 0 0 18px;
+    font-size: 0.95rem;
+    opacity: 0.le85;
+}
+
+.mode-best {
+    width: 100%;
+    background: #bbada0;
+    color: #f9f6f2;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mode-best span {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.mode-best strong {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+@media (max-width: 520px){
+    .start-title{
+        font-size: 3.25rem;
+    }
+
+    .mode-grid{
+        grid-template-columns: 1fr;
+        max-width: 340px;
+    }
+}
