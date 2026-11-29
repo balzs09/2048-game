@@ -3,6 +3,7 @@ import {soundContext,  type SoundContextValue} from "../context/soundContext";
 
 /**
  * A hangeffekt kontextus felhasználása.
+ * @returns A hangvezérlő függvényeket és a némítási állapotot tartalmazó objektum.
  */
 export function useSound(): SoundContextValue {
   const ctx = useContext(soundContext);

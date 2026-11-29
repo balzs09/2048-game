@@ -5,6 +5,10 @@ import { StartScreen } from "./components/StartScreen";
 import { SoundProvider } from "./context/SoundProvider";
 import { clearActiveMode, loadActiveMode, saveActiveMode, loadGameState, loadHighScores } from "./utils/storage";
 
+/**
+ * Lekérdezi, hogy az egyes pályamérethez tartozik-e félbehagyott, folytatható játékállás.
+ * @returns Pályaméretre bontott logikai térkép a mentett játék meglétéről.
+ */
 function getSavedGamesMap(): Record<BoardSize, boolean> {
   return {
     4: loadGameState(4) !== null,
@@ -12,6 +16,10 @@ function getSavedGamesMap(): Record<BoardSize, boolean> {
   };
 }
 
+/** 
+ * Az alkalmazás gyökérkomponense: kezeli a kezdőképernyő és a játéktér közötti váltást, 
+ * valamint betölti a perzisztált rekordokat és az aktív játékmódot. 
+ */
 export function App() {
   const [selectedSize, setSelectedSize] = useState<BoardSize | null>(loadActiveMode);
   const [bestScores, setBestScores] = useState(loadHighScores);

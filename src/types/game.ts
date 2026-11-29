@@ -44,7 +44,7 @@ export interface GameState {
 }
 
 /**
- * A mindenkori legmagasabb pontszámok pályaméretkek szerint tárolva.
+ * A mindenkori legmagasabb pontszámok pályaméretek szerint tárolva.
  */
 export type HighScores = Record<BoardSize, number>;
 

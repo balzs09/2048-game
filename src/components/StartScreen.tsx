@@ -21,7 +21,7 @@ export function StartScreen({
             <header className="start-header">
                 <h1 className="start-title">2048</h1>
                 <p className="start-subtitle">
-                    Csúsztasd össze az azonos számokat, és érd el a cél-lapkát!
+                    Csúsztasd össze az azonos számokat, és érd el a céllapkát!
                 </p>
             </header>
             <section className="mode-grid" aria-label="Játékmód választása">

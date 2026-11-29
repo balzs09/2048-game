@@ -7,7 +7,7 @@ const ACTIVE_MODE_KEY = '2048-active-mode';
 /**
  * Ellenőrzi, hogy egy kiolvasott objektum érvényes lapka-e.
  * @param item - Az ellenőrizendő ismeretlen adat.
- * @returns Igaz, h az objektum rendelkezik a szükséges mezőkkel.
+ * @returns Igaz, ha az objektum rendelkezik a szükséges mezőkkel.
  */
 function isValidTile(item: unknown): item is TileData {
     if (typeof item !== 'object' || item === null) return false;
@@ -41,7 +41,7 @@ export function loadHighScores(): HighScores {
 
 /**
  * Elmenti a rekord pontszámokat a localStorage-ban
- * @param scores - A mentendő rekord pontszámok objketuma
+ * @param scores - A mentendő rekord pontszámok objektuma
  */
 export function saveHighScores(scores: HighScores): void {
     try{
@@ -109,8 +109,8 @@ export function clearGameState(size: BoardSize): void {
 }
 
 /**
- * Betölti az utoljára aktív játékmódot, ha van hozzá érvényes mentett játéktállás.
- * @returns Az aktív pályaméret (4 vagy 8), vagy null, főmenűben tartózkodáskor.
+ * Betölti az utoljára aktív játékmódot, ha van hozzá érvényes mentett játékállás.
+ * @returns Az aktív pályaméret (4 vagy 8), vagy null, főmenüben tartózkodáskor.
  */
 export function loadActiveMode(): BoardSize | null {
     try {

@@ -17,7 +17,7 @@ interface GameScreenProps {
 }
 
 /**
- * A teljes játékképernyő: összeköti a játéklogikát, a hangeffekteket és a felületi kompnenseket.
+ * A teljes játékképernyő: összeköti a játéklogikát, a hangeffekteket és a felületi komponenseket.
  */
 export function GameScreen({
   boardSize,

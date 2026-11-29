@@ -68,9 +68,9 @@ export function spawnRandomTile(tiles: TileData[], size: BoardSize): TileData[] 
 }
 
 /**
- * Létrehoz két véletlenszerű lapkát egy új játék inditásakor.
+ * Létrehoz két véletlenszerű lapkát egy új játék indításakor.
  * @param size - A játéktábla mérete
- * @returns A két kezdő lapkát tartalmozó lista.
+ * @returns A két kezdő lapkát tartalmazó lista.
  */
 export function createInitialTiles(size: BoardSize): TileData[] {
     const first = spawnRandomTile([], size);
@@ -120,7 +120,7 @@ export function canMove(tiles: TileData[], size: BoardSize): boolean {
 
 /**
  * Elmozdítja a lapkákat a megadott irányban, összevonja az azonos szomszédokat és ha történt elmozdulás , új lapkát generál a táblára.
- * @param tiles - A táblán lévő aktuális lapkák száma.
+ * @param tiles - A táblán lévő aktuális lapkák listája.
  * @param size  - A játéktábla mérete.
  * @param direction - Az elmozdulás iránya.
  * @returns A lépés utáni új állapot adatai
@@ -135,7 +135,7 @@ export function moveTiles(tiles: TileData[], size: BoardSize, direction: MoveDir
     for (let lineIndex =0; lineIndex < size; lineIndex++){
         const lineTiles = tiles.filter( (tile) => isHorizontal ? tile.row === lineIndex : tile.col === lineIndex);
 
-        //A sor/oszlop lapkái a mozgás iránynának megfelelő sorrendbe rendezése.
+        //A sor/oszlop lapkái a mozgás irányának megfelelő sorrendbe rendezése.
         lineTiles.sort( (a,b) => {
             const posA = isHorizontal ? a.col : a.row;
             const posB = isHorizontal ? b.col : b.row;
