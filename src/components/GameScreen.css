@@ -1,0 +1,240 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #faf8ef;
+    color: #776e65;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+    touch-action: manipulation;
+}
+
+.game-screen {
+    min-height: 100dvh;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    user-select: none;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.game-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.game-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.game-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.game-title {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #776e65;
+}
+
+.game-mode-badge {
+    background: #f59563;
+    color: #f9f6f2;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.scores-container {
+    display: flex;
+    gap: 8px;
+}
+
+.score-box {
+    position: relative;
+    background: #bbada0;
+    color: #f9f6f2;
+    border-radius: 6px;
+    padding: 8px 16px;
+    min-width: 84px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #eee4da;
+}
+
+.score-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.score-addition {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: rgba(119, 110, 101, 0.9);
+    pointer-events: none;
+    animation: score-rise 600ms ease-in forwards;
+}
+
+@keyframes score-rise {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -20%);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -150%);
+    }
+}
+
+.game-header-bottom {
+    width: 100%;
+}
+
+.control-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.control-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background: #8f7a66;
+    color: #f9f6f2;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: filter 120ms ease, transform 80ms ease;
+}
+
+.control-btn:hover {
+    filter: brightness(1.06);
+}
+
+.control-btn:active {
+    transform: scale(0.97);
+}
+
+.control-btn-secondary {
+    background: #cdc1b4;
+    color: #776e65;
+}
+
+.sound-toggle {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin-right: auto;
+    background: #cdc1b4;
+    color: #776e65;
+}
+
+.sound-toggle[aria-pressed="true"] {
+    opacity: 0.7;
+}
+
+.game-board {
+    touch-action: none;
+    user-select: none;
+}
+
+.instructions-footer {
+    width: 100%;
+    margin-top: 4px;
+    text-align: center;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #776e65;
+}
+
+.instructions-footer p {
+    margin: 0;
+}
+
+@media (max-width: 480px){
+    .game-screen {
+        padding: 12px 10px;
+    }
+
+    .game-container {
+        gap: 12px;
+    }
+
+    .game-title {
+        font-size: 2.35rem;
+    }
+
+    .score-box {
+        padding: 6px 12px;
+        min-width: 72px;
+    }
+
+    .score-value {
+        font-size: 1.15rem;
+    }
+
+    .control-bar {
+        gap: 6px;
+    }
+
+    .control-btn {
+        padding: 9px 11px;
+        font-size: 0.85rem;
+    }
+
+    .sound-toggle {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+    }
+
+    .instructions-footer {
+        font-size: 0.85rem;
+    }
+}

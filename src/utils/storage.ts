@@ -2,6 +2,7 @@ import type { BoardSize, GameState, HighScores, TileData } from "../types/game";
 
 const HIGH_SCORES_KEY = '2048-high-scores';
 const GAME_STATE_PREFIX = '2048-game-state-';
+const ACTIVE_MODE_KEY = '2048-active-mode';
 
 /**
  * Ellenőrzi, hogy egy kiolvasott objektum érvényes lapka-e.
@@ -104,5 +105,45 @@ export function clearGameState(size: BoardSize): void {
         localStorage.removeItem(`${GAME_STATE_PREFIX}${size}`);
     } catch(error){
         console.warn('Nem sikerült törölni az aktuális játékállást.',error);
+    }
+}
+
+/**
+ * Betölti az utoljára aktív játékmódot, ha van hozzá érvényes mentett játéktállás.
+ * @returns Az aktív pályaméret (4 vagy 8), vagy null, főmenűben tartózkodáskor.
+ */
+export function loadActiveMode(): BoardSize | null {
+    try {
+        const raw = localStorage.getItem(ACTIVE_MODE_KEY);
+        const parsed: BoardSize | null = raw === '4' ? 4 : raw === '8' ? 8 : null;
+        if (parsed && loadGameState(parsed) !== null) {
+            return parsed;
+        }
+    } catch{
+        return null;
+    }
+    return null;
+}
+
+/**
+ * Elmenti az aktuálisan megnyitott játékmódot a localStorage-ba.
+ * @param size - A játéktábla mérete.
+ */
+export function saveActiveMode(size: BoardSize): void {
+    try{
+        localStorage.setItem(ACTIVE_MODE_KEY, String(size));
+    } catch (error){
+        console.warn('Nem sikerült menteni az aktív játékmódot:', error);
+    }
+}
+
+/**
+ * Törli az aktív játékmód jelzését (főmenübe lépéskor).
+ */
+export function clearActiveMode(): void {
+    try {
+        localStorage.removeItem(ACTIVE_MODE_KEY);
+    } catch (error) {
+        console.warn('Nem sikerült törölni az aktív játékmódot:', error);
     }
 }
