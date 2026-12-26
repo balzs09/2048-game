@@ -1,75 +1,46 @@
-# React + TypeScript + Vite
+# 2048 Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive web-based implementation of **2048** built with **React** and **TypeScript**. Alongside the classic 4x4 board, it includes an extended 8x8 mode, synthesized sound effects via the Web Audio API, and clean state management through custom React hooks.
 
-Currently, two official plugins are available:
+![Gameplay Screenshot](gameplay.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+* **Two Game Modes:**
+  * **4x4 Mode (Classic):** Standard grid size with a target tile of **2048**.
+  * **8x8 Mode (Extended):** Larger board with a target tile of **16384**.
+* **Web Audio API Sound System:** Built-in `SoundContext` providing toggleable audio feedback for tile merges and game events without external audio assets.
+* **Custom React Hooks:** Game logic, keyboard/input handling, and board state are separated from UI components for readability and maintainability.
+* **Portal Modals:** Win, game-over, and menu overlays rendered cleanly outside the main DOM hierarchy using React Portals.
+* **Responsive Design:** Adapts across desktop and mobile screen sizes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+* **Frontend:** React, TypeScript
+* **Audio:** Web Audio API
+* **Styling:** CSS
+* **Build Tool:** Vite
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
+* **Node.js** (v18+ recommended)
+* **npm**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+### Run Locally
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/balzs09/2048-game.git
+   ```
+2. Navigate into the project directory:
+   ```bash
+   cd 2048-game
+   ```
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
